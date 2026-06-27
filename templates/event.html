@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{{event.name}}</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{event.name}}</h1>
+
+    <h3>
+        Ticket Price : ₹{{event.price}}
+    </h3>
+
+    <h3 class="availability">
+        Seats Available :
+        {{event.available_seats}}
+    </h3>
+
+    <form action="/book" method="POST">
+
+        <input
+        type="hidden"
+        name="event"
+        value="{{event.name}}">
+
+        <input
+        type="text"
+        name="name"
+        placeholder="Enter Your Name"
+        required>
+
+        <input
+        type="email"
+        name="email"
+        placeholder="Enter Email"
+        required>
+
+        <input
+        type="number"
+        name="seats"
+        min="1"
+        max="{{event.available_seats}}"
+        placeholder="Number of Seats"
+        required>
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/" class="btn">
+        Back To Events
+    </a>
+
+</div>
+
+</body>
+</html>

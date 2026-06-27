@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Event Booking Platform</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="topbar">
+
+    <h1>Upcoming Events</h1>
+
+    <div>
+
+        <a href="/dashboard" class="btn">
+            Dashboard
+        </a>
+
+        <a href="/logout" class="btn logout">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="search-section">
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Search Events..."
+    onkeyup="searchEvents()">
+
+    <select
+    id="categoryFilter"
+    onchange="filterEvents()">
+
+        <option value="all">
+            All Categories
+        </option>
+
+        <option value="Music">
+            Music
+        </option>
+
+        <option value="Technology">
+            Technology
+        </option>
+
+        <option value="Business">
+            Business
+        </option>
+
+    </select>
+
+</div>
+
+<div class="events">
+
+{% for event in events %}
+
+<div
+class="card"
+data-category="{{event.category}}">
+
+    <h2>{{event.name}}</h2>
+
+    <p>
+        Category :
+        {{event.category}}
+    </p>
+
+    <p>
+        Ticket Price :
+        ₹{{event.price}}
+    </p>
+
+    {% if event.available_seats < 10 %}
+
+        <p class="low-seats">
+            Available Seats :
+            {{event.available_seats}}
+        </p>
+
+    {% else %}
+
+        <p class="availability">
+            Available Seats :
+            {{event.available_seats}}
+        </p>
+
+    {% endif %}
+
+    <a href="/event/{{event.id}}">
+        Book Now
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

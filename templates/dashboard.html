@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Booking Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<body>
+
+<h1>
+    Welcome {{ session['user'] }}
+</h1>
+
+<h2 style="text-align:center;">
+    Booking History
+</h2>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h2>{{ total_bookings }}</h2>
+        <p>Total Bookings</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_tickets }}</h2>
+        <p>Total Tickets Sold</p>
+    </div>
+
+</div>
+<div class="stats">
+
+    <div class="stat-card">
+        <h2>{{ total_bookings }}</h2>
+        <p>Total Bookings</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ total_tickets }}</h2>
+        <p>Total Tickets Sold</p>
+    </div>
+
+</div>
+
+<table>
+
+    <tr>
+
+        <th>Name</th>
+        <th>Email</th>
+        <th>Event</th>
+        <th>Seats</th>
+
+    </tr>
+
+    {% for booking in bookings %}
+
+    <tr>
+
+        <td>{{booking.name}}</td>
+        <td>{{booking.email}}</td>
+        <td>{{booking.event}}</td>
+        <td>{{booking.seats}}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<center>
+
+<a href="/" class="btn">
+    Back To Events
+</a>
+
+</center>
+
+</body>
+</html>
